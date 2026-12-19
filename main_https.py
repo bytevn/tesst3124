@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 app = Flask(__name__)
 
-# user_id = "u0xgYJ6keNf4JQKS8HtxwxUv9AT2"
+user_id = "u0xgYJ6keNf4JQKS8HtxwxUv9AT2"
 
 MAPPING = {
     "Locket": ["Gold"],
