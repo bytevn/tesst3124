@@ -2008,7 +2008,6 @@ def gold_badge(uid, token_config):
         }
     }
 
-    headers = HEADERS.copy()
     headers['Content-Length'] = str(len(json.dumps(body)))
 
     if token_config.get('hash_params'):
