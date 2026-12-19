@@ -1542,7 +1542,7 @@ def build_mock_response(
     now_ms = int(now.timestamp() * 1000)
 
     purchase_date = "2026-12-15T16:41:04Z"
-    expires_date = "2026-12-18T16:41:04Z"
+    expires_date = "2030-12-18T16:41:04Z"
     product_id = "locket_1600_1y"
 
     entitlement_entry = {
@@ -1627,9 +1627,12 @@ def build_mock_response(
 @app.route("/<path:path>", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
 def handle_all(path):
     print(request.url)
-    if request.method == "GET" and request.url == ("https://api.revenuecat.com/v1/subscribers/" + user_id):
+    match = re.fullmatch(r"/v1/subscribers/([^/]+)", request.path)
+    if request.method == "GET" and match:
+        user_id = match.group(1)
         result = build_mock_response()
         return make_response(jsonify(result), 200)
+        
     if request.method == "GET" and request.url == "https://api.revenuecat.com/v1/product_entitlement_mapping":
         result = {
             "product_entitlement_mapping": {
